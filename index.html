@@ -173,7 +173,6 @@ footer{padding:30px 20px;border-top:1px solid var(--line);display:flex;justify-c
   .service-overview p{font-size:13px;line-height:1.8}
 }
 </style>
-<link rel="preload" as="image" href="assets/img/portrait.webp"/>
 <style>
 .booth-record{background:var(--cream);color:var(--ink);border-top:12px solid #eee9df;padding:96px 0}
 .record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid rgba(0,0,0,.14)}
@@ -346,11 +345,100 @@ section[id],div[id]{scroll-margin-top:78px}
 </style>
 <style>.program-fee{border-top:1px solid #ddd7ca;margin-top:30px;padding-top:24px}.program-fee p{margin:0;color:#57534b;font-size:14px}.program-fee strong{color:#111;font-size:clamp(30px,5vw,50px);line-height:1.4;letter-spacing:-.035em}.program-fee p:last-child{margin-top:6px}</style>
 <style>.weekly-proposal h4{margin:0;font-size:clamp(17px,2.3vw,23px);line-height:1.5;color:#111}.weekly-proposal p{margin:10px 0 0}</style>
+<style>
+.services-index{background:#f5f1e8;color:#111;padding:clamp(48px,8vw,88px) 0}
+.services-index h2{font-size:clamp(32px,5vw,52px);line-height:1.2;margin:8px 0 0}
+.services-guide{margin:8px 0 22px;color:#625b4e}
+.services-index .service-tab{scroll-margin-top:105px;border:1px solid #d9d2c2;background:#fff;border-radius:16px;margin:0 0 10px;overflow:hidden}
+.services-index .service-tab[open]{border-color:#ab9259}
+.service-tab>summary{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 1.5rem;align-items:center;gap:10px;padding:16px clamp(12px,3vw,24px);min-height:70px}
+.service-tab>summary:focus-visible{outline:2px solid #745e30;outline-offset:-4px}
+.service-tab>summary::-webkit-details-marker{display:none}
+.service-tab>summary:after{font-size:20px;line-height:1;color:#6b562e;text-align:center}
+.service-tab[open]>summary:after{content:"−"}
+.service-tab .faq details:not([open])>summary:after{content:"＋"}
+.svc-num{font-size:12px;color:#745e30;font-variant-numeric:tabular-nums}
+.svc-title strong,.svc-title small{display:block;overflow-wrap:anywhere}
+.svc-title strong{font-size:clamp(15px,2.6vw,21px);line-height:1.4}
+.svc-title small{font-size:12px;font-weight:400;color:#635c4e;line-height:1.5;margin-top:3px}
+.svc-body{border-top:1px solid #e9e4d8}
+.svc-body>#program,.svc-body .entry-section,.svc-body .faq{padding:clamp(20px,4vw,42px) 0}
+.svc-body .wrap{width:calc(100% - clamp(24px,6vw,60px))}
+.svc-body .program-card{padding:0}
+.svc-body .faq{margin:0;border-radius:0}
+.svc-body .faq h2,.svc-body .entry-section h2{font-size:clamp(26px,4vw,38px)}
+.svc-body p{padding-bottom:0}
+.svc-copy{padding:20px clamp(16px,4vw,32px) 24px}
+.svc-copy h3{font-size:clamp(17px,3vw,23px);line-height:1.5;margin:0 0 8px}
+.svc-copy p{max-width:62ch;margin:0;line-height:1.8}
+.svc-copy p.entry-note{margin-top:9px}
+.coach-personal-link{margin-top:20px}.coach-personal-link a{text-decoration:underline;text-underline-offset:.25em}
+</style>
+<style>
+#about .section-head{margin-bottom:22px}
+.coach-profile{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,36px);max-width:780px}
+.coach-profile-photo{margin:0;border-radius:16px;overflow:hidden;background:#dfd6c5;aspect-ratio:1 / 1}
+.coach-profile-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+.coach-profile-copy h3{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:0 0 8px}
+.coach-profile-copy h3 span{font-size:.63em;font-weight:500}
+.coach-credentials{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.coach-credentials span{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;border-radius:999px;border:1px solid #d1c4a5;background:#fffdf7;color:#453819;font-size:12px;font-weight:700}
+@media(max-width:570px){.coach-profile{grid-template-columns:minmax(0,1fr)}.coach-profile-photo{max-width:148px}}
+</style>
+<style>
+:root{--svc-photos:url("assets/img/services-photo-grid.webp")}
+.hero.coaching-hero{padding:clamp(112px,12vw,152px) 0 clamp(48px,6vw,74px)}
+.coaching-hero .hero-layout{display:block}
+.coaching-hero .hero-content{max-width:850px}
+.coaching-hero h1{font-size:clamp(32px,6vw,68px)}
+.coaching-hero .hero .actions,.coaching-hero .hero-content .actions{margin-top:26px}
+.svc-thumb,.svc-photo{background-color:#e0d9ca;background-image:var(--svc-photos);background-size:200% 200%;background-position:var(--svc-photo-position);background-repeat:no-repeat}
+.service-tab>summary{grid-template-columns:1.6rem minmax(0,1fr) clamp(46px,13vw,80px) 1.2rem}
+.svc-thumb{display:block;aspect-ratio:3 / 2;border-radius:7px}
+.svc-figure{margin:clamp(14px,3vw,26px) clamp(16px,4vw,32px) 0;max-width:480px}
+.svc-photo{aspect-ratio:3 / 2;border-radius:12px}
+.svc-figure figcaption{font-size:11px;color:#625b4e;text-align:right;margin-top:4px}
+@media(max-width:520px){
+ .service-tab>summary{grid-template-columns:clamp(46px,13vw,64px) minmax(0,1fr) 1.2rem;gap:9px}
+ .svc-num{display:none}
+ .svc-thumb{grid-column:1;grid-row:1}
+ .svc-title{grid-column:2;grid-row:1}
+ .service-tab>summary:after{grid-column:3;grid-row:1}
+}
+</style>
+<style>
+#about .coach-qualification{max-width:610px;margin:.85rem 0 1rem;padding:0 12px;border:1px solid #d9cfb8;border-radius:10px;background:#fffdf8;color:#312c20}
+#about .coach-qualification summary{min-height:42px;align-items:center;gap:12px;padding:9px 0;font-size:13px}
+#about .coach-qualification summary:focus-visible{outline:2px solid #745e30;outline-offset:2px}
+#about .qualification-group{border-top:1px solid #e8e0ce;padding:8px 0}
+#about .qualification-group h4{margin:0;font-size:14px;font-weight:700;line-height:1.55}
+#about .qualification-group h4 small{margin-left:4px;font-size:11px;font-weight:500;color:#5c5340}
+#about .qualification-group p{margin:3px 0 0;padding:0;font-size:13px;line-height:1.58}
+#about .qualification-group dl{margin:7px 0 0;padding:0 0 0 10px;border-left:2px solid #d9cfb8}
+#about .qualification-group dl>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:3px 0;font-size:13px;line-height:1.55}
+#about .qualification-group dt{font-weight:700}
+#about .qualification-group dd{margin:0}
+#about .qualification-sources{margin:0;padding:3px 0 10px;font-size:11px;color:#5c5340}
+#about .qualification-sources a{text-decoration:underline;text-underline-offset:2px}
+</style>
+<style>#start .entry-options{grid-template-columns:minmax(0,1fr);max-width:560px}#start .entry-option h3{font-size:clamp(17px,3vw,22px);line-height:1.45}</style>
+<style>#program .coaching-fit{margin:16px 0 22px}#program .coaching-fit p{margin:5px 0 0;line-height:1.65}</style>
+<style>
+nav .lang-toggle{background:#fffdf1;color:#1b1c16;border:1px solid #ddd2b6;border-radius:99px;min-width:45px;min-height:44px;padding:0 9px;font:700 12px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+nav .lang-toggle:focus-visible{outline:2px solid #e8d29b;outline-offset:3px}
+.en-only{display:none} html[lang="en"] .en-only{display:block}
+html[lang="en"] .coach-profile-copy h3 span[lang="en"]{display:none}
+html[lang="en"] .hero-content h1{font-size:clamp(29px,6vw,66px);letter-spacing:-.035em}
+html[lang="en"] #program .program-card h3{overflow-wrap:anywhere}
+@media(max-width:760px){header nav{gap:8px}html[lang="en"] header nav .nav-cta{font-size:10px;letter-spacing:0;text-align:center;line-height:1.15}}
+@media(max-width:365px){header img{max-width:102px}}
+</style>
+<style>html[lang="en"] .ja-only{display:none!important}html[lang="en"] a.btn.en-only{display:inline-flex}#counseling .en-only a{text-decoration:underline;overflow-wrap:anywhere}</style>
 </head>
 <body id="top">
 <header>
 <a href="#top"><img alt="base discipline" src="assets/img/logo.webp" width="400" height="267" decoding="async"/></a>
-<nav aria-label="ページ内メニュー"><a href="#program">プログラム</a><a href="#about">コーチ紹介</a><a class="nav-cta" href="#start">相談・体験</a></nav>
+<nav aria-label="ページ内メニュー"><a href="#services">サービス</a><a href="#about">コーチ紹介</a><a class="nav-cta" href="#start">無料相談</a><button type="button" class="lang-toggle" id="language-toggle" lang="en" aria-label="Switch to English" hidden>EN</button></nav>
 </header>
 <main>
 <section class="hero coaching-hero">
@@ -359,12 +447,14 @@ section[id],div[id]{scroll-margin-top:78px}
 <h1>何度もやり直してきた人の、<br/>体づくり。</h1>
 <p class="hero-sub">運動・睡眠・食事を整える、2ヶ月のオンラインコーチング</p>
 <p class="hero-lead">忙しくなるたびに体づくりが止まってしまう方へ。今の生活で続けられることと、崩れたときの戻し方を一緒に考えます。</p>
-<div class="actions"><a class="btn btn-light" href="#counseling">30分の無料相談を見る</a><a class="hero-link" href="#program">2ヶ月プログラムを見る</a></div>
+<div class="actions"><a class="btn btn-light" href="#counseling">30分の無料相談を見る</a><a class="hero-link" href="#services">サービス一覧を見る</a></div>
 <p class="hero-note">満18歳以上対象。</p>
-</div><figure class="hero-portrait"><img alt="オンラインコーチングを担当する増輪孝太" src="assets/img/portrait.webp" width="800" height="1067" fetchpriority="high"/><figcaption><strong>増輪 孝太 / Kota</strong>理学療法士・NSCA-CPT</figcaption></figure></div>
+</div></div>
 </section>
-<section id="program" style="background:#fff"><div class="wrap">
+<section class="services-index" id="services"><div class="wrap"><div class="label">SERVICES</div><h2>サービス一覧</h2><p class="services-guide">気になる項目をタップすると、詳細を確認できます。</p>
+<details class="service-tab" name="bd-services" id="service-coaching" style="--svc-photo-position:0% 0%"><summary><span class="svc-num" aria-hidden="true">01</span><span class="svc-title"><strong>個人向けオンラインコーチング</strong><small>運動・睡眠・食事を整える、2ヶ月のプログラム</small></span><span class="svc-thumb" aria-hidden="true"></span></summary><div class="svc-body"><figure class="svc-figure"><div class="svc-photo" role="img" aria-label="自宅からパソコンでオンライン面談を受けるイメージ"></div><figcaption>イメージ写真</figcaption></figure><section id="program" style="background:#fff"><div class="wrap">
 <div class="program-card"><div class="program-top"><div><div class="label">2ヶ月 自己管理自走化プログラム</div><h3>続け方と、<br/>再開の仕方を身につける。</h3></div><div class="price">2ヶ月<small>全8回 / 各60分</small></div></div>
+<div class="note coaching-fit"><strong>対象となる方</strong><p>運動・睡眠・食事のうち、何を変えたいかが明確で、これから行動を始める準備ができている方、またはすでに行動を始めている方。</p></div>
 <p class="program-lead">運動・睡眠・食事から、今の生活で試せる行動を一つ選びます。日記と面談で振り返り、翌週に向けて調整します。</p>
 <div class="included">
 <div class="inc"><strong>オンライン面談｜週1回・60分 × 全8回</strong><span>今週の取り組みを振り返り、次の行動を一緒に決めます。</span></div>
@@ -374,32 +464,52 @@ section[id],div[id]{scroll-margin-top:78px}
 </div>
 <div class="note weekly-proposal"><h4>たとえば、残業で夜の運動ができなかった週。</h4><p>「昼休みに10分歩く」「帰宅後に5分だけ動く」などから、今の生活で試せそうな一つを面談で一緒に選びます。</p></div>
 <p class="program-lead">すべてオンラインで行います。対面セッションは含みません。</p>
-<div class="program-fee"><p>2ヶ月プログラムの受講料</p><p><strong>300,000円</strong>（税込）</p><p>本契約時は体験料15,000円を全額充当します。</p></div><div class="actions"><a class="btn btn-dark" href="#start">相談・体験を見る</a></div></div></div></section>
-
-<section class="coaching-how" id="about"><div class="wrap">
-<div class="section-head"><div class="label">COACH</div><h2>担当コーチ</h2><p><strong>増輪 孝太 / Kota</strong>｜理学療法士・NSCA-CPT</p></div>
-<p>整形外科クリニック、パーソナルトレーニング、ストレッチの現場で身体づくりを支援してきました。今の生活で踏み出せる一歩を一緒に考えます。</p>
-<aside class="pt-invitation" aria-labelledby="pt-invitation-title" style="margin-top:22px;max-width:640px;padding:16px 18px;border:1px solid #d9d2c2;border-radius:14px;background:#f8f6f0">
-<p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#66583a">完全招待制</p>
-<h3 id="pt-invitation-title" style="margin:0 0 8px;font-size:clamp(17px,3vw,21px);line-height:1.4">対面パーソナルトレーニング</h3>
-<p style="margin:0;font-size:14px;line-height:1.8">目標や運動経験に合わせて、フォームや体の使い方を確認しながら進めるマンツーマンの対面トレーニングです。ご招待した方にのみ、詳細をご案内しています。</p>
-</aside>
-</div></section>
+<p class="program-lead program-price-guide">2ヶ月コースの料金は無料相談でご案内します。</p><div class="actions"><a class="btn btn-dark" href="#start">無料相談を見る</a></div></div></div></section>
 <div class="booth booth-contact" id="contact"><section class="entry-section" id="start"><div class="wrap">
-<div class="section-head"><div class="label">YOUR FIRST STEP</div><h2>相談・体験</h2><p>どちらも公式LINEで日程を調整します。無料相談を挟まず、体験から始めることもできます。</p></div>
+<div class="section-head"><div class="label">YOUR FIRST STEP</div><h2>無料相談</h2><p>公式LINEで日程を調整します。</p></div>
 <div class="entry-options">
-<article class="entry-option" id="counseling"><h3>無料相談</h3><div class="entry-price">無料 <small>／ 30分・オンライン</small></div><p>今の悩みや希望を伺い、プログラムが合うか一緒に確認します。</p><div class="actions"><a class="btn btn-dark" href="https://lin.ee/9OyDmdiY" rel="noopener" target="_blank">LINEで無料相談する</a></div><p class="entry-note">「無料相談希望」とお送りください。</p></article>
-<article class="entry-option trial" id="trial"><h3>体験コーチング</h3><div class="entry-price">15,000円（税込） <small>／ 90分・オンライン</small></div><p>続かなかった理由を振り返り、まず1週間の行動計画と、忙しい日の再開の仕方を一緒に決めます。体験だけでも利用できます。</p><div class="actions"><a class="btn btn-dark" href="https://lin.ee/9OyDmdiY" rel="noopener" target="_blank">LINEで体験を申し込む</a></div><p class="entry-note">「体験希望」とお送りください。予約・支払条件はお申込み前にご案内します。</p></article>
-</div><p style="font-size:13px;margin-top:18px">相談・体験時に2ヶ月プログラムをご案内することがあります。申込みは必須ではありません。</p>
+<article class="entry-option" id="counseling"><h3>今の悩みや希望を聞かせてください</h3><div class="entry-price">無料 <small>／ 30分・オンライン</small></div><p>変えたいことが明確で、行動を始める準備ができている方、またはすでに取り組んでいる方が対象です。無料相談では、今の状況とプログラムが合うかを確認します。</p><div class="actions"><a class="btn btn-dark ja-only" href="https://lin.ee/9OyDmdiY" rel="noopener" target="_blank">LINEで無料相談する</a><a class="btn btn-dark en-only" lang="en" href="mailto:base.discipline25@gmail.com?subject=Free%20consultation">Request a free consultation by email</a></div><p class="entry-note ja-only">「無料相談希望」とお送りください。</p><p class="entry-note en-only" lang="en">Email: <a href="mailto:base.discipline25@gmail.com">base.discipline25@gmail.com</a></p><p class="entry-note en-only" lang="en">This page is available in English. Please confirm the session language when you contact us.</p></article>
+</div><p style="font-size:13px;margin-top:18px">無料相談のみでも大丈夫です。コースへの申込みは必須ではありません。</p>
 </div></section>
 <section class="faq" id="faq"><div class="wrap"><div class="label">FAQ</div><h2>よくある質問</h2>
 <div class="faq-grid">
-<details><summary>目標が曖昧でも、運動が苦手でも受けられますか？</summary><p>受けられます。どう暮らしたいかを一緒に整理し、運動・睡眠・食事のうち、今の生活で取り組めることから始めます。</p></details>
+<details><summary>運動が苦手でも受けられますか？</summary><p>運動経験は問いません。ただし、目標や変えたいことがまだ明確でない方は、原則として対象外です。</p></details>
 <details><summary>解約・返金はできますか？</summary><p>できます。LINE・メール等の客観的記録に残る方法で通知いただければ中途解約が可能です。詳細は<a href="tokusho.html">特定商取引法に基づく表記</a>をご確認ください。</p></details>
 <details><summary>個人情報やAIの利用はどう扱いますか？</summary><p>予約・回数券の管理や記録の整理等に、外部クラウドやAIを補助的に利用することがあります。扱う情報を必要な範囲に絞り、個人情報をAIで扱う前に利用条件を確認し、必要な説明・同意取得を行います。AIの出力は運営者が確認します。詳細は<a href="privacy.html#ai">プライバシーポリシーのAI利用について</a>をご確認ください。AI利用を希望しない場合は、お申込み前にご相談いただけます。</p></details>
 </div>
 <div class="note" style="margin-top:26px">※ 契約条件はお申込み前にご説明し、法令に従い紙または必要な承諾手続きを経た電子書面で交付します。<br/>※ 当サービスは満18歳以上の方を対象としております（18歳未満の方はご受講いただけません）。<br/>※ 本サービスは医療行為ではありません。疾病の診断・治療を目的とするものではなく、本人の目標に向けて、運動・睡眠・食事を土台とする習慣づくりと、行動・振り返り・調整の定着を支援するコーチングです。<br/>※ 効果や成果には個人差があり、特定の結果を保証するものではありません。<br/>※ 個人情報・外部クラウド・AIの取扱いは<a href="privacy.html#ai" style="text-decoration:underline">プライバシーポリシー</a>をご確認ください。必要な個別同意は別途確認します。<br/>※ 中途解約・返金・キャンセルの条件は<a href="tokusho.html" style="text-decoration:underline">特定商取引法に基づく表記</a>をご確認ください。</div>
-</div></section></div>
+</div></section></div></div></details>
+<details class="service-tab" name="bd-services" id="personal" style="--svc-photo-position:100% 0%"><summary><span class="svc-num" aria-hidden="true">02</span><span class="svc-title"><strong>対面パーソナルトレーニング</strong><small>ご案内を受けた方限定</small></span><span class="svc-thumb" aria-hidden="true"></span></summary><div class="svc-body"><figure class="svc-figure"><div class="svc-photo" role="img" aria-label="トレーナーがマンツーマンで運動フォームを確認するイメージ"></div><figcaption>イメージ写真</figcaption></figure><div class="svc-copy"><h3>一人ひとりに合わせた対面指導</h3><p>長く健やかに動ける体づくりを目指し、目標や運動経験に合わせて、フォームや体の使い方をマンツーマンで確認します。詳細は、個別にご案内した方にお伝えします。</p></div></div></details>
+<details class="service-tab" name="bd-services" id="corporate" style="--svc-photo-position:0% 100%"><summary><span class="svc-num" aria-hidden="true">03</span><span class="svc-title"><strong>法人向け運動指導</strong><small>職場の健康づくり・グループ運動</small></span><span class="svc-thumb" aria-hidden="true"></span></summary><div class="svc-body"><figure class="svc-figure"><div class="svc-photo" role="img" aria-label="職場で同僚とグループ運動をするイメージ"></div><figcaption>イメージ写真</figcaption></figure><div class="svc-copy"><h3>職場の皆さんで取り組める運動セッション</h3><p>体力や運動経験に差があっても参加しやすいグループ運動を、人数・会場・目的に合わせて組み立てます。体を動かす機会づくりや、チームの交流を目的とした企画にも対応します。</p><div class="actions"><a class="btn btn-dark ja-only" href="https://lin.ee/9OyDmdiY" rel="noopener" target="_blank">法人向け運動指導について相談する</a><a class="btn btn-dark en-only" lang="en" href="mailto:base.discipline25@gmail.com?subject=Workplace%20group%20exercise%20inquiry">Email about workplace group exercise</a></div><p class="entry-note ja-only">「法人運動指導の相談」とお送りください。</p></div></div></details>
+<details class="service-tab" name="bd-services" id="team-sc" style="--svc-photo-position:100% 100%"><summary><span class="svc-num" aria-hidden="true">04</span><span class="svc-title"><strong>競技チーム向けS&amp;C</strong><small>体力評価・トレーニング設計・実技指導</small></span><span class="svc-thumb" aria-hidden="true"></span></summary><div class="svc-body"><figure class="svc-figure"><div class="svc-photo" role="img" aria-label="野球場で選手が走り出しのトレーニングをするイメージ"></div><figcaption>イメージ写真</figcaption></figure><div class="svc-copy"><h3>野球など、競技の特性に合わせた体づくり</h3><p>チームの課題や選手の体力を把握し、競技やシーズンに合わせたトレーニングを設計・指導します。現状の評価から実技指導まで、必要な支援をご相談いただけます。</p><div class="actions"><a class="btn btn-dark ja-only" href="https://lin.ee/9OyDmdiY" rel="noopener" target="_blank">チーム指導について相談する</a><a class="btn btn-dark en-only" lang="en" href="mailto:base.discipline25@gmail.com?subject=Team%20coaching%20inquiry">Email about team coaching</a></div><p class="entry-note ja-only">「チーム指導の相談」とお送りください。</p></div></div></details>
+</div></section>
+
+<section class="coaching-how" id="about"><div class="wrap">
+<div class="section-head"><div class="label">COACH</div><h2>担当コーチ</h2></div>
+<div class="coach-profile">
+<figure class="coach-profile-photo"><img alt="担当コーチの増輪孝太" src="assets/img/portrait.webp" width="800" height="1067" loading="lazy" decoding="async"/></figure>
+<div class="coach-profile-copy">
+<h3>増輪 孝太 <span lang="en">/ Kota Masuwa</span></h3>
+<p class="coach-credentials" aria-label="資格"><span>理学療法士</span><span>NSCA認定：CPT</span></p>
+<p>整形外科クリニック、パーソナルトレーニング、ストレッチの現場で身体づくりを支援してきました。今の生活で踏み出せる一歩を一緒に考えます。</p>
+<details class="coach-qualification"><summary>資格について</summary>
+<div class="qualification-group">
+<h4>理学療法士 <small>国家資格</small></h4>
+<p>立つ・歩くなど、日常の動作の回復や維持を支えるリハビリテーションの専門資格。</p>
+</div>
+<div class="qualification-group">
+<h4>NSCA認定資格</h4>
+<p>NSCAは、運動科学に基づくトレーニング指導を広める米国発の専門団体です。</p>
+<dl>
+<div><dt>CPT</dt><dd>一人ひとりの目標や体力に合わせた運動指導に関する資格。</dd></div>
+</dl>
+</div>
+<p class="qualification-sources"><a href="https://www.japanpt.or.jp/about_pt/" target="_blank" rel="noopener noreferrer">日本理学療法士協会</a><span aria-hidden="true"> · </span><a href="https://nsca-japan.or.jp/certification/exam/" target="_blank" rel="noopener noreferrer">NSCAジャパン</a></p>
+</details>
+<p class="coach-personal-link"><a href="#personal">対面パーソナルトレーニングの概要を見る →</a></p>
+</div></div>
+</div></section>
+
 </main>
 <footer><img alt="base discipline" src="assets/img/logo.webp" width="400" height="267" decoding="async"/><small>© 2026 base discipline. Built on discipline.</small></footer>
 
@@ -410,9 +520,81 @@ section[id],div[id]{scroll-margin-top:78px}
   <a href="privacy.html" style="color:inherit;text-decoration:underline;">プライバシーポリシー</a>
 </div>
 
-<div class="sticky-cta"><a href="#start">相談・体験を見る</a></div>
+<div class="sticky-cta"><a href="#start">無料相談を見る</a></div>
 
 <script>/* header: solid on scroll so the logo stays legible over light sections */
 (function(){var h=document.querySelector("header");var f=function(){h.classList.toggle("is-scrolled",window.scrollY>80)};f();addEventListener("scroll",f,{passive:true});})();</script>
+<script>
+(() => {
+ const tabs = [...document.querySelectorAll('.service-tab')];
+ tabs.forEach(tab => tab.addEventListener('toggle', () => {
+   if (tab.open) tabs.forEach(other => { if (other !== tab) other.open = false; });
+ }));
+ function reveal(hash) {
+   if (!hash || hash.length < 2) return null;
+   let target;
+   try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
+   const tab = target?.closest('.service-tab');
+   if (!tab) return null;
+   tabs.forEach(other => { if (other !== tab) other.open = false; });
+   tab.open = true;
+   return target;
+ }
+ document.addEventListener('click', event => {
+   const href = event.target.closest('a[href^="#"]')?.getAttribute('href');
+   if (href) reveal(href);
+ });
+ function revealHash() {
+   const target = reveal(location.hash);
+   if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+ }
+ window.addEventListener('hashchange', revealHash);
+ revealHash();
+})();
+</script>
+<script>
+(() => {
+ const strings = [["何度もやり直してきた人の、体づくり。｜base discipline","Build habits you can come back to | base discipline"],["何度も体づくりをやり直してきた方へ。週1回の面談と日記で、運動・睡眠・食事を続ける方法と、崩れたときの戻し方を考える2ヶ月のオンラインコーチング。","Two months of online coaching to help you stay consistent with movement, sleep, and nutrition, and get back on track when life gets busy."],["ページ内メニュー","Page navigation"],["サービス","Services"],["コーチ紹介","Meet your coach"],["無料相談","Free consultation"],["BASE DISCIPLINE｜体づくりコーチング","BASE DISCIPLINE | HEALTH & HABIT COACHING"],["何度もやり直してきた人の、","For anyone who’s had to"],["体づくり。","start over."],["運動・睡眠・食事を整える、2ヶ月のオンラインコーチング","Two months of online coaching for movement, sleep, and nutrition"],["忙しくなるたびに体づくりが止まってしまう方へ。今の生活で続けられることと、崩れたときの戻し方を一緒に考えます。","If your routine tends to fall apart when life gets busy, we’ll find habits that fit your life and a way to get back on track when you miss a day."],["30分の無料相談を見る","Explore the free 30-minute consultation"],["サービス一覧を見る","Explore services"],["満18歳以上対象。","For adults aged 18 and over."],["サービス一覧","Services"],["気になる項目をタップすると、詳細を確認できます。","Select a service to see the details."],["個人向けオンラインコーチング","Online coaching for individuals"],["運動・睡眠・食事を整える、2ヶ月のプログラム","A two-month program for movement, sleep, and nutrition"],["自宅からパソコンでオンライン面談を受けるイメージ","Illustration of a client joining an online session from home"],["イメージ写真","Illustrative photo"],["2ヶ月 自己管理自走化プログラム","TWO-MONTH HABIT COACHING PROGRAM"],["続け方と、","Learn to stay consistent"],["再開の仕方を身につける。","and get back on track."],["2ヶ月","Two months"],["全8回 / 各60分","8 sessions / 60 min each"],["対象となる方","Who it’s for"],["運動・睡眠・食事のうち、何を変えたいかが明確で、これから行動を始める準備ができている方、またはすでに行動を始めている方。","You know what you want to change about movement, sleep, or nutrition and are ready to take action or have already started."],["運動・睡眠・食事から、今の生活で試せる行動を一つ選びます。日記と面談で振り返り、翌週に向けて調整します。","We’ll choose one action that fits your life. You’ll reflect on what worked in your journal and in sessions, then adjust for the week ahead."],["オンライン面談｜週1回・60分 × 全8回","Online sessions | 60 minutes weekly × 8"],["今週の取り組みを振り返り、次の行動を一緒に決めます。","Review what you tried this week and decide together what to do next."],["独自開発のコーチング日記アプリ","Our own coaching journal app"],["日記に残した行動や気づきに、コーチが適宜コメントします。面談では、その記録をもとに次に試すことを一緒に考えます。日記の提出は任意です。","Your coach can comment on your entries when appropriate. We use your notes in sessions to decide what to try next. Submitting entries is optional."],["次の1週間に向けた個別の提案","Personalized suggestions for the week ahead"],["面談前に日記や取り組みを確認し、次に試す方法を考えます。","Before each session, your coach reviews your entries and recent efforts to suggest what to try next."],["終了後も使える行動計画","An action plan you can keep using"],["最終回に、今後の行動と、途切れたときの戻し方をまとめます。","In the last session, we’ll put together a plan for what to do next and how to restart when your routine slips."],["たとえば、残業で夜の運動ができなかった週。","For example, a week when late nights at work got in the way of exercise."],["「昼休みに10分歩く」「帰宅後に5分だけ動く」などから、今の生活で試せそうな一つを面談で一緒に選びます。","Together, we might choose a 10-minute walk at lunch or five minutes of movement after you get home: something you can realistically try."],["すべてオンラインで行います。対面セッションは含みません。","All sessions are online. No in-person sessions are included."],["2ヶ月コースの料金は無料相談でご案内します。","We’ll explain the program fee during your free consultation."],["無料相談を見る","Explore the free consultation"],["公式LINEで日程を調整します。","We’ll arrange a time by email."],["今の悩みや希望を聞かせてください","Tell us what you’d like to change"],["無料","Free"],["／ 30分・オンライン"," / 30 minutes · online"],["変えたいことが明確で、行動を始める準備ができている方、またはすでに取り組んでいる方が対象です。無料相談では、今の状況とプログラムが合うかを確認します。","This is for people who know what they want to change and are ready to get started or have already taken action. In the consultation, we’ll talk about where you are now and see whether the program is a good fit."],["LINEで無料相談する","Request a free consultation on LINE"],["「無料相談希望」とお送りください。","Send “Free consultation” or the Japanese phrase 「無料相談希望」."],["無料相談のみでも大丈夫です。コースへの申込みは必須ではありません。","You’re welcome to stop after the consultation. There’s no obligation to enroll."],["よくある質問","Frequently asked questions"],["運動が苦手でも受けられますか？","Can I join if I’m not used to exercising?"],["運動経験は問いません。ただし、目標や変えたいことがまだ明確でない方は、原則として対象外です。","No exercise experience is required. In general, the program is not a fit if you’re still unsure what you want to change."],["解約・返金はできますか？","Can I cancel or get a refund?"],["できます。LINE・メール等の客観的記録に残る方法で通知いただければ中途解約が可能です。詳細は","Yes. You may end your contract early by notifying us in a way that leaves a written record, such as LINE or email. For details, see the "],["特定商取引法に基づく表記","Disclosure under Japan’s Specified Commercial Transactions Act (Japanese)"],["をご確認ください。","."],["個人情報やAIの利用はどう扱いますか？","How do you handle personal information and the use of AI?"],["予約・回数券の管理や記録の整理等に、外部クラウドやAIを補助的に利用することがあります。扱う情報を必要な範囲に絞り、個人情報をAIで扱う前に利用条件を確認し、必要な説明・同意取得を行います。AIの出力は運営者が確認します。詳細は","We may use third-party cloud services and AI to help manage bookings and session passes or organize records. We limit the information used, review the relevant terms before using personal information with AI, and explain the use and obtain any necessary consent. AI output is reviewed by the operator. See the "],["プライバシーポリシーのAI利用について","AI section of our Privacy Policy (Japanese)"],["をご確認ください。AI利用を希望しない場合は、お申込み前にご相談いただけます。",". If you prefer not to use AI, please discuss this with us before applying."],["※ 契約条件はお申込み前にご説明し、法令に従い紙または必要な承諾手続きを経た電子書面で交付します。","We explain the terms before you apply and provide them on paper or electronically, after obtaining consent where required by law."],["※ 当サービスは満18歳以上の方を対象としております（18歳未満の方はご受講いただけません）。","This program is open to adults aged 18 and over."],["※ 本サービスは医療行為ではありません。疾病の診断・治療を目的とするものではなく、本人の目標に向けて、運動・睡眠・食事を土台とする習慣づくりと、行動・振り返り・調整の定着を支援するコーチングです。","This coaching service is not medical care and does not diagnose or treat illness. It helps you work toward your own goals by building habits around movement, sleep, and nutrition, and by practicing how to act, reflect, and adjust."],["※ 効果や成果には個人差があり、特定の結果を保証するものではありません。","Results vary, and no specific outcome is guaranteed."],["※ 個人情報・外部クラウド・AIの取扱いは","For how we handle personal information and use cloud services and AI, see our "],["プライバシーポリシー","Privacy Policy (Japanese)"],["をご確認ください。必要な個別同意は別途確認します。",". We’ll confirm any individual consent separately if needed."],["※ 中途解約・返金・キャンセルの条件は","For early termination, refunds, and cancellations, see the "],["対面パーソナルトレーニング","In-person personal training"],["ご案内を受けた方限定","By invitation only"],["トレーナーがマンツーマンで運動フォームを確認するイメージ","Illustration of a trainer checking a client’s form one-on-one"],["一人ひとりに合わせた対面指導","One-on-one training tailored to you"],["長く健やかに動ける体づくりを目指し、目標や運動経験に合わせて、フォームや体の使い方をマンツーマンで確認します。詳細は、個別にご案内した方にお伝えします。","We work one-on-one on your form and how you move, taking your goals and experience into account so you can move well over the long term. Details are shared with invited clients only."],["法人向け運動指導","Workplace group exercise"],["職場の健康づくり・グループ運動","Group movement and workplace well-being"],["職場で同僚とグループ運動をするイメージ","Illustration of colleagues doing group exercises at work"],["職場の皆さんで取り組める運動セッション","Movement sessions your colleagues can do together"],["体力や運動経験に差があっても参加しやすいグループ運動を、人数・会場・目的に合わせて組み立てます。体を動かす機会づくりや、チームの交流を目的とした企画にも対応します。","We adapt group sessions to your space, group size, and goals so people with different fitness levels can take part. Sessions can help people move more or give colleagues an opportunity to connect."],["法人向け運動指導について相談する","Ask about workplace group exercise"],["「法人運動指導の相談」とお送りください。","Send “Workplace group exercise” or the Japanese phrase 「法人運動指導の相談」."],["競技チーム向けS&C","Strength & conditioning for sports teams"],["体力評価・トレーニング設計・実技指導","Fitness assessment, program design, and hands-on coaching"],["野球場で選手が走り出しのトレーニングをするイメージ","Illustration of athletes practicing sprint starts on a baseball field"],["野球など、競技の特性に合わせた体づくり","Training tailored to baseball and other sports"],["チームの課題や選手の体力を把握し、競技やシーズンに合わせたトレーニングを設計・指導します。現状の評価から実技指導まで、必要な支援をご相談いただけます。","We assess what the team needs and where athletes are now, then design and coach training that fits the sport and season. You can ask about anything from an initial assessment to hands-on sessions."],["チーム指導について相談する","Ask about team coaching"],["「チーム指導の相談」とお送りください。","Send “Team coaching” or the Japanese phrase 「チーム指導の相談」."],["担当コーチ","Meet your coach"],["担当コーチの増輪孝太","Portrait of coach Kota Masuwa"],["増輪 孝太","Kota Masuwa"],["資格","Credentials"],["理学療法士","Physical therapist (licensed in Japan)"],["NSCA認定：CPT","NSCA-certified personal trainer (CPT)"],["整形外科クリニック、パーソナルトレーニング、ストレッチの現場で身体づくりを支援してきました。今の生活で踏み出せる一歩を一緒に考えます。","My background includes helping people improve how they move in an orthopedic clinic, through personal training, and through guided stretching. We’ll find a first step that fits your life."],["資格について","About these qualifications"],["国家資格","Japanese national license"],["立つ・歩くなど、日常の動作の回復や維持を支えるリハビリテーションの専門資格。","A rehabilitation qualification for helping people maintain or regain everyday movement, such as standing and walking."],["NSCA認定資格","NSCA certifications"],["NSCAは、運動科学に基づくトレーニング指導を広める米国発の専門団体です。","The National Strength and Conditioning Association (NSCA) is a U.S.-based professional organization that promotes training based on exercise science."],["一人ひとりの目標や体力に合わせた運動指導に関する資格。","The Certified Personal Trainer credential covers exercise instruction tailored to an individual’s goals and fitness level."],["日本理学療法士協会","Japanese Physical Therapy Association"],["NSCAジャパン","NSCA Japan"],["対面パーソナルトレーニングの概要を見る →","Explore in-person personal training →"],["事業者情報・販売条件等の法定表示事項のうち省略している事項は、ご請求に応じて申込み前に十分な時間的余裕をもって電磁的方法により遅滞なく提供します。","On request, we’ll provide any legally required business and sales disclosures not listed here electronically, without delay and with sufficient time before you apply."]];
+ const english = new Map(strings);
+ const root = document.documentElement;
+ const toggle = document.getElementById('language-toggle');
+ const attrs = [...document.querySelectorAll('[alt],[aria-label],meta[content]')].filter(el => el !== toggle)
+   .flatMap(el => ['alt','aria-label','content'].filter(k => english.has(el.getAttribute(k))).map(k => [el,k,el.getAttribute(k)]));
+ const title = document.title;
+ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ const nodes = [];
+ let node;
+ while ((node = walker.nextNode())) {
+   if (node.parentElement?.closest('script,style,#language-toggle')) continue;
+   const value = node.nodeValue;
+   if (english.has(value.trim())) nodes.push([node, value]);
+ }
+ function apply(lang) {
+   const en = lang === 'en';
+   root.lang = en ? 'en' : 'ja';
+   for (const [node, original] of nodes) node.nodeValue = en ? original.replace(original.trim(), () => english.get(original.trim())) : original;
+   for (const [el, attr, original] of attrs) el.setAttribute(attr, en ? english.get(original) : original);
+   document.title = en ? (english.get(title) || title) : title;
+   toggle.textContent = en ? '日本語' : 'EN';
+   toggle.lang = en ? 'ja' : 'en';
+   toggle.setAttribute('aria-label', en ? '日本語に切り替える' : 'Switch to English');
+ }
+ const currentURL = () => new URL(window.location.href);
+ const initial = () => currentURL().searchParams.get('lang') === 'en' ? 'en' : 'ja';
+ toggle.hidden = false;
+ apply(initial());
+ toggle.addEventListener('click', () => {
+   const next = root.lang === 'en' ? 'ja' : 'en';
+   apply(next);
+   try {
+     const url = currentURL();
+     if (next === 'en') url.searchParams.set('lang','en'); else url.searchParams.delete('lang');
+     history.replaceState(history.state, '', url);
+   } catch {}
+ });
+ window.addEventListener('popstate', () => apply(initial()));
+})();
+</script>
 </body>
 </html>
+
