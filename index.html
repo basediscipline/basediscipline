@@ -438,7 +438,7 @@ html[lang="en"] #program .program-card h3{overflow-wrap:anywhere}
 <body id="top">
 <header>
 <a href="#top"><img alt="base discipline" src="assets/img/logo.webp" width="400" height="267" decoding="async"/></a>
-<nav aria-label="ページ内メニュー"><a href="#services">サービス</a><a href="#about">コーチ紹介</a><a class="nav-cta" href="#start">無料相談</a><button type="button" class="lang-toggle" id="language-toggle" lang="en" aria-label="Switch to English" hidden>EN</button></nav>
+<nav aria-label="ページ内メニュー"><a href="#services">サービス</a><a href="#about">コーチ紹介</a><a class="nav-cta" href="#start">無料相談</a><button type="button" class="lang-toggle" id="language-toggle" lang="en" aria-label="Switch to English" hidden>English</button></nav>
 </header>
 <main>
 <section class="hero coaching-hero">
@@ -575,7 +575,7 @@ html[lang="en"] #program .program-card h3{overflow-wrap:anywhere}
    for (const [node, original] of nodes) node.nodeValue = en ? original.replace(original.trim(), () => english.get(original.trim())) : original;
    for (const [el, attr, original] of attrs) el.setAttribute(attr, en ? english.get(original) : original);
    document.title = en ? (english.get(title) || title) : title;
-   toggle.textContent = en ? '日本語' : 'EN';
+   toggle.textContent = en ? '日本語' : 'English';
    toggle.lang = en ? 'ja' : 'en';
    toggle.setAttribute('aria-label', en ? '日本語に切り替える' : 'Switch to English');
  }
